@@ -49,16 +49,16 @@ jobs:
           echo "## **Workspace Name: ${{ github.event.number }}**" >> $GITHUB_STEP_SUMMARY
       - name: Set terraform version - environment
         id: terraform_version_environment
-        uses: ministryofjustice/opg-github-actions/actions/terraform-version@ae37b9b322286123971417e82b665e56e9d6aa3f # v4.10.3
+        uses: ministryofjustice/opg-github-actions/actions/terraform-version@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         with:
           terraform_directory: "./terraform/environment"
       - name: Set terraform version - account
         id: terraform_version_account
-        uses: ministryofjustice/opg-github-actions/actions/terraform-version@ae37b9b322286123971417e82b665e56e9d6aa3f # v4.10.3
+        uses: ministryofjustice/opg-github-actions/actions/terraform-version@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         with:
           terraform_directory: "./terraform/account"
       - name: Bump version and push tag
-        uses: ministryofjustice/opg-github-actions/actions/semver@ae37b9b322286123971417e82b665e56e9d6aa3f # v4.10.3
+        uses: ministryofjustice/opg-github-actions/actions/semver@12bdbe54f92af873347bc0cd6f4e7769265c1a90 # v4.10.5
         id: semver_tag
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -80,7 +80,7 @@ jobs:
 
   terraform_account_workflow_development:
     name: TF Development - Account
-    uses: ministryofjustice/opg-github-workflows/.github/workflows/build-infrastructure-terraform-oidc.yml@9bc93159f1f753bc458df23d76b5480c7c87e0a9 # v3.19.20
+    uses: ministryofjustice/opg-github-workflows/.github/workflows/build-infrastructure-terraform-oidc.yml@3af63e9b78aee88f972b2847ceed1de3b4701502 # v3.19.25
     needs:
       - workflow_variables
     with:
@@ -93,7 +93,7 @@ jobs:
 
   pr_deploy:
     name: ${{ needs.workflow_variables.outputs.workspace_name }} Environment Deploy
-    uses: ministryofjustice/opg-github-workflows/.github/workflows/build-infrastructure-terraform-oidc.yml@9bc93159f1f753bc458df23d76b5480c7c87e0a9 # v3.19.20
+    uses: ministryofjustice/opg-github-workflows/.github/workflows/build-infrastructure-terraform-oidc.yml@3af63e9b78aee88f972b2847ceed1de3b4701502 # v3.19.25
     needs: [docker_build_scan_push, workflow_variables]
     with:
       terraform_version: ${{ needs.workflow_variables.outputs.environment_terraform_version }}
