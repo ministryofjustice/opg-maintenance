@@ -58,6 +58,11 @@ func LoadTemplates(folder fs.FS) *Templates {
 			log.Fatal().AnErr("error", err).Msgf("unable to load template %s", file)
 		}
 
+		hasServiceName := ts.Lookup("service-name") != nil
+		ts.Funcs(template.FuncMap{
+			"hasServiceName": func() bool { return hasServiceName },
+		})
+
 		ts, err = ts.ParseFS(folder, "*.layout.gohtml")
 		if err != nil {
 			log.Info().AnErr("error", err).Msg("unable to glob layouts")

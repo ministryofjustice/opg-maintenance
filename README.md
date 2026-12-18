@@ -4,7 +4,7 @@ The Office of the Public Guardian maintenance service: Managed by opg-org-infra 
 
 A service that serves maintenance pages for other OPG digital services using the GOV.UK design system.
 
-## Useage
+## Usage
 
 Create templates and routing to deploy a page for your service.
 
@@ -30,3 +30,22 @@ And add a new router for it in `service-maintenance/internal/server/server.go`
 ```go
 router.Handle("/my-service", handlers.StaticMaintenanceHandler("My Service", "my_service_maintenance.page.gohtml"))
 ```
+
+## Testing your changes
+
+To see your maintenance page locally, run the following command:
+
+```bash
+cd service-maintenance
+docker compose up --build
+```
+
+Then visit `http://localhost:9005/<route>` in your browser, replacing `<route>` with the path you added in `server.go` (see above).
+
+For example, the digideps maintenance page has this route in server.go:
+
+```go
+router.Handle("/en-gb/complete-the-deputy-report", handlers.StaticMaintenanceHandler("Complete the deputy report English", "digideps_en_maintenance.page.gohtml"))
+```
+
+...so it is accessible at http://localhost:9005/en-gb/complete-the-deputy-report.
