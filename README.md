@@ -4,7 +4,7 @@ The Office of the Public Guardian maintenance service: Managed by opg-org-infra 
 
 A service that serves maintenance pages for other OPG digital services using the GOV.UK design system.
 
-## Useage
+## Usage
 
 Create templates and routing to deploy a page for your service.
 
