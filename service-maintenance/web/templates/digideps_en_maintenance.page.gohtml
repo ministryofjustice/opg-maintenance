@@ -1,6 +1,8 @@
 {{ template "default" . }}
 
-{{ define "title" }}Maintenance | Complete the deputy report | GOV.UK{{ end }}
+{{ define "service-name" }}Complete the deputy report{{ end }}
+
+{{ define "title" }}Maintenance | {{ template "service-name" . }} | GOV.UK{{ end }}
 
 {{ define "main" }}
   <h1 class="govuk-heading-xl">Sorry, the service is unavailable</h1>
@@ -8,4 +10,3 @@
   <p class="govuk-body">Any information you’ve previously entered and saved will not be affected.</p>
   <p class="govuk-body">Return to GOV.UK: <a class="govuk-link" href="https://www.gov.uk/become-deputy/complete-your-deputy-report">https://www.gov.uk/become-deputy/complete-your-deputy-report</a></p>
 {{ end }}
-
