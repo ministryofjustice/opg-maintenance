@@ -26,7 +26,7 @@ FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5
 WORKDIR /go/bin
 
 RUN apk --update --no-cache add \
-  'busybox>=1.37.0-r35' \
+  busybox==1.37.0-r35 \
   ca-certificates \
   zlib==1.3.2-r1 \
   && rm -rf /var/cache/apk/*
