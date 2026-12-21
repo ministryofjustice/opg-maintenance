@@ -1,6 +1,8 @@
 {{ template "default" . }}
 
-{{ define "title" }}Maintenance{{ end }}
+{{ define "service-name" }}Service name{{ end }}
+
+{{ define "title" }}Maintenance | {{ template "service-name" . }} | GOV.UK{{ end }}
 
 {{ define "main" }}
   <h1 class="govuk-heading-xl">Sorry, the service is unavailable</h1>
