@@ -12,7 +12,9 @@ secrets.auto.tfvars
 *.iml
 # envs
 .env
+.venv/
 venv/
 env/
+__pycache__/
 # test reports
 **/coverage.out

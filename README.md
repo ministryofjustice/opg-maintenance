@@ -49,3 +49,26 @@ router.Handle("/en-gb/complete-the-deputy-report", handlers.StaticMaintenanceHan
 ```
 
 ...so it is accessible at http://localhost:9005/en-gb/complete-the-deputy-report.
+
+## Check deployed routes
+
+Install the checker dependency in a Python virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r scripts/requirements.txt
+```
+
+Check all registered routes on the default host (maintenance.opg.service.justice.gov.uk), or supply a hostname prefix:
+
+```bash
+python scripts/check_maintenance_routes.py
+python scripts/check_maintenance_routes.py 204
+python scripts/check_maintenance_routes.py 204 --verbose
+python scripts/check_maintenance_routes.py 204 --pause 1.5
+```
+
+The checker waits 3 seconds between requests by default. Use `--pause` to change this delay in seconds, or `--pause 0` to disable it.
+
+The checker reports HTTP status codes and HTML5 parsing errors. Use `--verbose` to also print each response's HTML. The script exits with a non-zero status if a request fails, returns a non-success status, or contains malformed HTML.
