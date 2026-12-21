@@ -21,11 +21,12 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -a -installsuffix cgo -o maintenance cmd/maintenance/main.go
 
 # Bundle all
-FROM alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a AS production
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS production
 
 WORKDIR /go/bin
 
 RUN apk --update --no-cache add \
+  'busybox>=1.37.0-r35' \
   ca-certificates \
   zlib==1.3.2-r1 \
   && rm -rf /var/cache/apk/*
